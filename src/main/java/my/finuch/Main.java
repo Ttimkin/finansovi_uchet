@@ -58,6 +58,8 @@ public class Main {
             frame.add(scrollPane);
             frame.add(rightPanel);
             
+
+            // LEFT PANEL
             leftPanel.add(new JLabel("Заработок:"));
             JTextField zarabotok = new JTextField();
             zarabotok.setPreferredSize(new Dimension(200, 26));
@@ -73,6 +75,15 @@ public class Main {
             dolg.setAlignmentX(Component.LEFT_ALIGNMENT);
             leftPanel.add(dolg);
             makeNumeric(dolg);
+
+            JPanel dopOtchislenia = new JPanel();
+            dopOtchislenia.setLayout(new BoxLayout(dopOtchislenia, BoxLayout.Y_AXIS));
+            dopOtchislenia.setBackground(Color.WHITE);
+            dopOtchislenia.setAlignmentX(Component.LEFT_ALIGNMENT);
+            leftPanel.add(dopOtchislenia);
+
+            dopOtchislenia.add(new JLabel("Доп. отчисления:"));
+            dopOtchislenia.add(new LinkedJTextField(dopOtchislenia));
     
             JPanel checks = new JPanel();
             checks.setLayout(new BoxLayout(checks, BoxLayout.Y_AXIS));
@@ -92,6 +103,9 @@ public class Main {
             dopRashodi.add(new JLabel("Доп. расходы:"));
             dopRashodi.add(new LinkedJTextField(dopRashodi));
     
+
+            // RIGHT PANEL
+
             frame.setVisible(true);
         });
     }
