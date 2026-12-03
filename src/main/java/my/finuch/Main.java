@@ -81,16 +81,14 @@ public class Main {
             dopOtchislenia.setBackground(Color.WHITE);
             dopOtchislenia.setAlignmentX(Component.LEFT_ALIGNMENT);
             leftPanel.add(dopOtchislenia);
-
             dopOtchislenia.add(new JLabel("Доп. отчисления:"));
-            dopOtchislenia.add(new LinkedJTextField(dopOtchislenia));
+            dopOtchislenia.add(new LinkedDoubleField(dopOtchislenia));
     
             JPanel checks = new JPanel();
             checks.setLayout(new BoxLayout(checks, BoxLayout.Y_AXIS));
             checks.setBackground(Color.WHITE);
             checks.setAlignmentX(Component.LEFT_ALIGNMENT);
             leftPanel.add(checks);
-            
             checks.add(new JLabel("Чеки:"));
             checks.add(new LinkedJTextField(checks));
     
@@ -99,12 +97,17 @@ public class Main {
             dopRashodi.setBackground(Color.WHITE);
             dopRashodi.setAlignmentX(Component.LEFT_ALIGNMENT);
             leftPanel.add(dopRashodi);
-    
             dopRashodi.add(new JLabel("Доп. расходы:"));
-            dopRashodi.add(new LinkedJTextField(dopRashodi));
+            dopRashodi.add(new LinkedDoubleField(dopRashodi));
     
 
             // RIGHT PANEL
+            // JTextField itogi = new JTextField();
+            // itogi.setPreferredSize(new Dimension(200, Integer.MAX_VALUE));
+            // itogi.setMaximumSize(new Dimension(200, Integer.MAX_VALUE));
+            // itogi.setAlignmentX(Component.LEFT_ALIGNMENT);
+            // itogi.setEditable(false);
+            // rightPanel.add(itogi);
 
             frame.setVisible(true);
         });
