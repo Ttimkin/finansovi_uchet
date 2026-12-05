@@ -12,10 +12,12 @@ import javax.swing.text.AbstractDocument;
 
 public class LinkedJTextField  extends JTextField{
     private final JPanel CONTAINER;
+    private final Runnable ON_UPDATE;
     private LinkedJTextField next;
 
-    public LinkedJTextField(JPanel CONTAINER) {
+    public LinkedJTextField(JPanel CONTAINER, Runnable ON_UPDATE) {
         this.CONTAINER = CONTAINER;
+        this.ON_UPDATE = ON_UPDATE;
 
         setPreferredSize(new Dimension(200, 26));
         setMinimumSize(new Dimension(200, 26));
@@ -37,12 +39,13 @@ public class LinkedJTextField  extends JTextField{
             if (getText().isEmpty()) {
                 dropNext();
             } else if (next == null) {
-                next = new LinkedJTextField(CONTAINER);
+                next = new LinkedJTextField(CONTAINER, ON_UPDATE);
                 CONTAINER.add(next);
                 CONTAINER.revalidate();
                 CONTAINER.repaint();
                 SwingUtilities.invokeLater(() -> next.scrollRectToVisible(next.getBounds()));
             }
+            if (ON_UPDATE != null) ON_UPDATE.run();
         });
     }
 

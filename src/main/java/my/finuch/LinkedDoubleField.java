@@ -18,9 +18,11 @@ public class LinkedDoubleField extends JPanel {
     private LinkedDoubleField next;
     private final JTextField TEXT_FIELD;
     private final JTextField NUM_FIELD;
+    private final Runnable ON_UPDATE;
 
-    public LinkedDoubleField(JPanel CONTAINER) {
+    public LinkedDoubleField(JPanel CONTAINER, Runnable ON_UPDATE) {
         this.CONTAINER = CONTAINER;
+        this.ON_UPDATE = ON_UPDATE;
 
         setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
         setBackground(Color.WHITE);
@@ -52,6 +54,9 @@ public class LinkedDoubleField extends JPanel {
         NUM_FIELD.getDocument().addDocumentListener(listener);
     }
 
+    public JTextField getTextField() {return TEXT_FIELD;}
+    public JTextField getNumberField() {return NUM_FIELD;}
+
     private void handleChange() {
         SwingUtilities.invokeLater(() -> {
             boolean isBothEmpty = TEXT_FIELD.getText().isEmpty() && NUM_FIELD.getText().isEmpty();
@@ -59,12 +64,13 @@ public class LinkedDoubleField extends JPanel {
             if (isBothEmpty) {
                 dropNext();
             } else if (next == null) {
-                next = new LinkedDoubleField(CONTAINER);
+                next = new LinkedDoubleField(CONTAINER, ON_UPDATE);
                 CONTAINER.add(next);
                 CONTAINER.revalidate();
                 CONTAINER.repaint();
                 SwingUtilities.invokeLater(() -> next.scrollRectToVisible(next.getBounds()));
             }
+            if (ON_UPDATE != null) ON_UPDATE.run();
         });
     }
 
