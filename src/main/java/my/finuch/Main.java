@@ -24,6 +24,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
+import java.util.Objects;
 
 public class Main {
     private static JTextField zarabotok, dolg;
@@ -43,6 +44,7 @@ public class Main {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ignored) {}
 
+
         // FONTS
         Font uiFont = new Font("Segoe UI", Font.PLAIN, 14);
         Font boldFont = uiFont.deriveFont(Font.BOLD);
@@ -58,6 +60,13 @@ public class Main {
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setSize(600, 800);
             frame.setLayout(new GridLayout(1, 2, 4, 4));
+
+            // icon
+            Image winIco = new ImageIcon(Objects.requireNonNull(
+                Main.class.getResource("/finUch_ico.png"),
+                "Иконка не найдена в src/main/resources/app_icon.png"
+            )).getImage();
+            frame.setIconImage(winIco);
     
             JPanel leftPanel  = new JPanel();
             leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
@@ -78,7 +87,7 @@ public class Main {
     
             frame.add(leftScroll);
             frame.add(rightPanel);
-            
+
 
             // LEFT PANEL'S CONTENT
             leftPanel.add(new JLabel("Заработок:"));
@@ -186,6 +195,7 @@ public class Main {
             dolg.getDocument().addDocumentListener(mainListener);
             updateRightPanel();
 
+            
             frame.setVisible(true);
         });
     }
@@ -283,7 +293,7 @@ public class Main {
         copyTxt = sb.toString();
 
         sb.append("\n\n---------------\n");
-        sb.append(String.format("Сумма зачисления: %.2f (-500)", zarabotok_Amount - itog + DR_Amount - DO_Amount + parse(dolg.getText()) - cheks_Amount - 500));
+        sb.append(String.format("Сумма зачисления: %.2f (-500)", zarabotok_Amount - Math.abs(itog) + DR_Amount - DO_Amount + parse(dolg.getText()) - cheks_Amount - 500));
 
         itogi.setText(sb.toString());
 
